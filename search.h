@@ -7,10 +7,14 @@
 
 #pragma once
 
+#include <utility>
+#include <vector>
+
+
 #include "mothership.h"
 #include "seafloor_survey.h"
+#include "trees.h"
 
-// #include "examples/robot_selector.h" // EXAMPLE
 
 class Search
 {
@@ -24,8 +28,19 @@ private:
 
   SeafloorSurvey seafloorSurvey; // OPTIONAL
 
-  // int robotsExplored = 0; // EXAMPLE
-  // RobotSelector robotSelector; // EXAMPLE
 
-  // bool isReachable(int robot) const; // EXAMPLE
+  using Candidate = std::pair<long long, int>;
+
+  static constexpr int SEGMENTS_PER_TURN = 2000;
+  static constexpr int DEBRIS_BONUS = 500;
+
+  std::vector<int> lastSegment;
+  std::vector< long long> priority;
+  AVLSet<Candidate> candidates;
+
+  void computeLimits();
+  long long computePriority(int robot) const;
+  void addCandidate(int robot);
+  void refreshCandidate(int robot);
+  bool driveTurn(int robot);
 };
